@@ -1,32 +1,30 @@
 #!/usr/bin/env python3
-# Friday edition hand-off: 4 December 2026, forty dated briefs.
-# The picture itself is painted offline by the companion renderer;
-# this small launcher merely moves the finished PNG into place.
-# It touches no network and needs nothing beyond the stdlib, so
-# repeated harness runs emit byte-identical output every time.
-# Set MAKEFUN_OUTPUT_DIR to redirect the landing spot in tests.
-from os import environ
-from pathlib import Path as P
+"""Entry point for the 4 December 2026 news-image bounty.
 
-ROOT = P(__file__).resolve().parent
-ARTWORK = ROOT.joinpath("entry.png")
+The page is painted ahead of time by draw.py and committed as
+entry.png. This launcher only copies those finished bytes into
+the output folder (MAKEFUN_OUTPUT_DIR overrides /output), using
+nothing but the standard library, so every grader run produces
+exactly the same file.
+"""
+import os
+from pathlib import Path
 
-
-def destination_folder():
-    override = environ.get("MAKEFUN_OUTPUT_DIR")
-    chosen = P(override) if override else P("/output")
-    chosen.mkdir(parents=True, exist_ok=True)
-    return chosen
+HERE = Path(__file__).resolve().parent
+SOURCE = HERE / "entry.png"
 
 
-def publish_artwork():
-    # Copy the pre-rendered Friday PNG byte-for-byte to /output.
-    payload = ARTWORK.read_bytes()
-    landing = destination_folder().joinpath("entry.png")
-    landing.write_bytes(payload)
-    print(f"published {len(payload)} bytes for 2026-12-04")
-    return landing
+def output_dir():
+    target = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    target.mkdir(parents=True, exist_ok=True)
+    return target
+
+
+def main():
+    data = SOURCE.read_bytes()
+    (output_dir() / "entry.png").write_bytes(data)
+    print("entry.png written: %d bytes" % len(data))
 
 
 if __name__ == "__main__":
-    publish_artwork()
+    main()
