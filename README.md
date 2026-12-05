@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/news-image-20261204/DeForest-Dai/makefun-news-image-20261204/rank.svg)](https://make.fun/bounty/news-image-20261204/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261204)
 [![reward](https://make.fun/badge/news-image-20261204/DeForest-Dai/makefun-news-image-20261204/reward.svg)](https://make.fun/bounty/news-image-20261204?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261204)
 
-Friday 4 December 2026 as a single broadsheet page: 40 stories, every one first reported that day and checked against the outlet named beside it. Three leads (Sarov nuclear-centre blast kills 5, no radiation leak; Nvidia's Huang grilled in the Senate while Trump defends him; Bitcoin below $50,000), twelve grid cards (the 'fake' Macron-Burnham transcript row, US jobs down 6,000, the Hasan execution ruling, Bolton's sentence, 63 Trump pardons, leaflets over Havana, Beirut roadblocks, a Gaza force within a month, a Ukraine mall strike, King Charles on AI, the blocked Trump arch, Ethiopia's constitutional shift), a dotted world strip whose pins reuse the story numbers, and twenty-five one-line briefs (16-40). A 4 Dec markets tape runs along the bottom, and the DATE CHECK footer lists the wrong-day stories deliberately left out (Nepal flood dead 3 Dec, India parliament vote 3 Dec, El Nino record 3 Dec). All artwork is original vector-style drawing from `draw.py`; `main.py` (standard library only) copies the rendered `entry.png` to the output directory, so both grader runs write identical bytes.
+A single dense broadsheet page for Friday 4 December 2026, carrying 40 stories that were each first reported on that day. The top row holds three lead cards (a fatal blast at Russia's Sarov nuclear arms centre, Nvidia's Jensen Huang before the Senate, and Bitcoin sliding under $50,000), followed by a 12-card grid of the day's other major items, a dotted world strip whose red pins match story numbers 1–15, and 25 numbered one-line briefs. Every story names its outlet and date, and a DATE CHECK footer lists three 3 December stories that were deliberately left out for being the wrong day. All artwork is original vector-style drawing produced by `draw.py` with Pillow (no photographs, no copied assets); `main.py` uses only the standard library and simply copies the rendered `entry.png` into the output directory, so both grader runs produce identical bytes.
 
 ## Run it
 
@@ -13,7 +13,7 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out python3 main.py
 # re-render locally with: python3 draw.py
 ```
 
-The image is 1024×1024 and under 1 MiB; the program runs twice with identical bytes and no network.
+The image is 1024×1024 and under 1 MiB; the program runs twice with identical bytes and no network. Layout order on the page: navy masthead, three lead cards, a 3×4 grid, the pinned world strip, two columns of briefs, a black markets tape, and the DATE CHECK footer.
 
 ---
 
